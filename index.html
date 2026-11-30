@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disha · Honest study-abroad guidance for Bangladeshi students</title>
+<meta name="description" content="Should you study abroad, where, what it really costs in taka, your visa chances and the road to PR and passport. No agent commission.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<section class="hero">
+  <div class="container row" style="--gap:48px;--align:center;padding-top:64px;padding-bottom:56px">
+    <div class="grow stack" style="--gap:20px">
+      <span class="badge" data-i18n="home.badge">No agent commission. Ever.</span>
+      <h1 style="font-size:clamp(36px,5vw,52px)" data-i18n="home.title">Honest guidance for studying abroad, from first doubt to passport.</h1>
+      <p class="lead" data-i18n="home.lead">Find out whether to go, where you fit, what it really costs in taka, your visa chances, and how many years to permanent residence. In Bangla and English.</p>
+      <div class="row" style="--gap:12px">
+        <a class="btn" href="should-i-go.html" data-i18n="home.cta">Start my plan, 5 minutes</a>
+        <a class="btn secondary" href="scams.html" data-i18n="home.cta2">Check an agent's promise</a>
+      </div>
+    </div>
+    <aside class="side card stack" style="--gap:12px" aria-label="Your saved plan">
+      <span class="tiny muted" style="text-transform:uppercase;letter-spacing:.6px;font-weight:600">Your plan so far</span>
+      <div id="plan-summary" class="stack" style="--gap:10px"></div>
+      <span class="tiny muted">Saved on this device only. Nothing is sent to us.</span>
+    </aside>
+  </div>
+</section>
+
+<main class="container">
+  <section class="stack" aria-labelledby="journey">
+    <div class="stack" style="--gap:6px">
+      <h2 id="journey" data-i18n="home.steps">Seven steps, in the order you face them</h2>
+      <p class="muted">Start anywhere. Your answers are saved as you go.</p>
+    </div>
+    <div class="grid" style="--min:150px;--gap:12px" id="step-cards"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="where">
+    <div class="row" style="justify-content:space-between;--align:flex-end">
+      <div class="stack" style="--gap:6px">
+        <h2 id="where" data-i18n="home.countries">Where do you want to go?</h2>
+        <p class="muted">Real rules, checked against government sites, with the date we checked.</p>
+      </div>
+      <div class="opts" role="group" aria-label="Filter by region" id="region-filter"></div>
+    </div>
+    <div class="grid" id="country-cards"></div>
+    <a href="countries.html" style="font-weight:600">See all 32 countries</a>
+  </section>
+
+  <section class="row" style="--gap:20px">
+    <div class="card warn stack side" style="flex:1 1 460px">
+      <span class="tiny" style="font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.6px">Scam alert of the week</span>
+      <h2 style="font-size:28px" data-i18n="home.scam.title">"100% visa guaranteed" is a lie</h2>
+      <p>No agent controls an embassy's decision. Bangladesh has no licensing for study-abroad agencies, so check before you pay anything.</p>
+      <ul style="margin:0;padding-left:20px;line-height:1.7">
+        <li>"We arrange your bank solvency"</li>
+        <li>"Pay tuition to our account, not the university"</li>
+        <li>"Job guaranteed after you arrive"</li>
+      </ul>
+      <a class="btn warn" style="align-self:flex-start" href="scams.html">Run the red-flag checker</a>
+    </div>
+    <div id="money" class="card soft stack side" style="flex:1 1 460px">
+      <span class="tiny" style="font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.6px">How we make money</span>
+      <h2 style="font-size:28px" data-i18n="home.money.title">We never take money from universities or agents</h2>
+      <p class="muted">So we can tell you when a country, a course or an agent is a bad idea.</p>
+      <ul style="margin:0;padding-left:20px;line-height:1.7" class="muted">
+        <li>Premium plan: deep cost reports and SOP feedback</li>
+        <li>Paid sessions with verified mentors abroad</li>
+        <li>Licences for colleges in Bangladesh</li>
+        <li>Grants for safe migration work</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="stories">
+    <div class="stack" style="--gap:6px">
+      <h2 id="stories" data-i18n="home.stories">From students who went</h2>
+      <p class="muted">Real Bangladeshi students, verified by their university email.</p>
+    </div>
+    <div class="grid">
+      <div class="card dashed">[Student story: name, university, country, what surprised them]</div>
+      <div class="card dashed">[Student story: name, university, country, what surprised them]</div>
+      <div class="card dashed">[Student story: name, university, country, what surprised them]</div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="data/countries.js"></script>
+<script src="data/i18n-bn.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/home.js"></script>
+</body>
+</html>

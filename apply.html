@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply: timeline, documents, SOP · Disha</title>
+<meta name="description" content="A month-by-month application plan, document tracker, university tracker and SOP coach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<div id="site-steps" data-step="4"></div>
+
+<section class="hero">
+  <div class="container stack" style="--gap:12px">
+    <span class="badge">Step 4 · Your workspace, saved on this device</span>
+    <h1 data-i18n="page.apply.title">Apply on time, with nothing missing</h1>
+    <p class="lead">A month-by-month plan from your start date, a document tracker, your university list and an SOP coach that helps you write it yourself.</p>
+  </div>
+</section>
+
+<main class="container">
+  <section class="stack" aria-labelledby="tl-h">
+    <h2 id="tl-h" class="section-title"><span class="n">1</span> · Your timeline</h2>
+    <div class="row">
+      <label class="field">Country <select id="country" style="min-width:220px"></select></label>
+      <label class="field">Course starts <select id="start" style="min-width:220px"></select></label>
+    </div>
+    <ol class="timeline" id="plan"></ol>
+    <div class="notice warn" id="tip"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="docs-h">
+    <div class="row" style="justify-content:space-between;--align:baseline">
+      <h2 id="docs-h" class="section-title"><span class="n">2</span> · Document tracker</h2>
+      <b class="num" id="doc-progress"></b>
+    </div>
+    <div class="progress"><div id="doc-bar"></div></div>
+    <div class="qlist" id="docs"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="unis-h">
+    <h2 id="unis-h" class="section-title"><span class="n">3</span> · Your universities</h2>
+    <form class="card soft row" style="--gap:12px;--align:flex-end" id="uni-form">
+      <label class="field" style="flex:2 1 240px">University and programme <input type="text" name="uni" placeholder="University and MSc programme" required></label>
+      <label class="field" style="flex:1 1 160px">Deadline <input type="date" name="date"></label>
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <p class="small muted" id="no-unis">No universities yet. Add the ones you are applying to; press a status to move it on.</p>
+    <div class="grid" id="unis"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="sop-h">
+    <div class="row" style="justify-content:space-between;--align:baseline">
+      <h2 id="sop-h" class="section-title"><span class="n">4</span> · SOP coach</h2>
+      <b id="sop-total"></b>
+    </div>
+    <p class="muted">Answer each question in your own words. We check length and template phrases; we never write it for you.</p>
+    <div class="grid" style="--min:340px" id="sop"></div>
+    <button type="button" class="btn secondary" style="align-self:flex-start" id="sop-download">Download my answers (.txt)</button>
+  </section>
+
+  <section class="stack" aria-labelledby="iv-h">
+    <h2 id="iv-h" class="section-title"><span class="n">5</span> · Visa interview practice</h2>
+    <ol style="margin:0;padding-left:22px;line-height:1.8">
+      <li>Why this course, and why not in Bangladesh?</li><li>Why this university and this country?</li><li>Who pays, and what do they do for a living?</li><li>What did you do during your gap?</li><li>What will you do after graduating?</li><li>Do you have family in that country?</li><li>How will you cover living costs?</li><li>Why should we believe you will follow the visa rules?</li>
+    </ol>
+    <div class="row" style="--gap:16px"><a id="visa-link" href="#" style="font-weight:600">Official visa page</a><a href="scams.html" style="font-weight:600">Using an agent? Check them first</a></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="data/countries.js"></script>
+<script src="data/i18n-bn.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/apply.js"></script>
+</body>
+</html>

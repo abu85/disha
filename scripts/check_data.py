@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""
+Check data/countries.js for mistakes before you publish.
+
+Run from the site folder:
+    python scripts/check_data.py
+
+It reports missing fields, wrong types, broken-looking links, duplicate ids,
+PR/citizenship years that look reversed, and how many facts are still approximate.
+Exit code 1 means something must be fixed.
+"""
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "countries.js"
+CALC = ROOT / "data" / "calculator.js"
+
+TEXT_FIELDS = ["id", "name", "region", "tuition", "funds", "work", "post", "pr", "cit", "dual",
+               "changes", "schol", "visa", "conf", "src", "verify"]
+INT_FIELDS = {"tb": (0, 3), "lb": (1, 3), "en": (1, 2), "psm": (0, 60), "hrs": (0, 40)}
+YEAR_FIELDS = ["prY", "citY"]  # number or null
+BOOL_FIELDS = ["cold", "muslim", "renounce", "scholStrong"]
+REGIONS = {"Europe", "Americas", "Asia", "Middle East", "Oceania"}
+DIST = {"asia", "me", "far"}
+
+
+def load_js_object(path):
+    text = path.read_text(encoding="utf-8")
+    start, end = text.index("{"), text.rindex("}")
+    return json.loads(text[start:end + 1])
+
+
+def main():
+    errors, warnings = [], []
+    try:
+        data = load_js_object(DATA)
+    except Exception as exc:  # noqa: BLE001
+        print(f"ERROR: could not read {DATA.name}: {exc}")
+        print("Tip: the part after 'window.DISHA_DATA =' must be valid JSON (double quotes, no trailing commas).")
+        return 1
+
+    countries = data.get("countries", [])
+    ids = set()
+    approx = 0
+    for i, c in enumerate(countries):
+        label = c.get("name") or f"row {i + 1}"
+        for f in TEXT_FIELDS:
+            if not isinstance(c.get(f), str) or not c.get(f).strip():
+                errors.append(f"{label}: '{f}' is missing or empty")
+        for f, (lo, hi) in INT_FIELDS.items():
+            v = c.get(f)
+            if not isinstance(v, int) or not lo <= v <= hi:
+                errors.append(f"{label}: '{f}' must be a whole number from {lo} to {hi} (got {v!r})")
+        for f in YEAR_FIELDS:
+            v = c.get(f)
+            if v is not None and (not isinstance(v, int) or not 1 <= v <= 40):
+                errors.append(f"{label}: '{f}' must be a year number or null (got {v!r})")
+        for f in BOOL_FIELDS:
+            if not isinstance(c.get(f), bool):
+                errors.append(f"{label}: '{f}' must be true or false")
+        if c.get("bdDual") not in (True, False, None):
+            errors.append(f"{label}: 'bdDual' must be true, false or null")
+        if c.get("region") not in REGIONS:
+            errors.append(f"{label}: region must be one of {sorted(REGIONS)}")
+        if c.get("dist") not in DIST:
+            errors.append(f"{label}: dist must be one of {sorted(DIST)}")
+        if not isinstance(c.get("arrive"), list) or not c.get("arrive"):
+            errors.append(f"{label}: 'arrive' must be a list of first steps")
+        for f in ("src", "verify"):
+            if isinstance(c.get(f), str) and not c[f].startswith("https://"):
+                warnings.append(f"{label}: '{f}' should start with https://")
+        if c.get("id") in ids:
+            errors.append(f"{label}: duplicate id '{c.get('id')}'")
+        ids.add(c.get("id"))
+        if c.get("prY") and c.get("citY") and c["citY"] < c["prY"]:
+            warnings.append(f"{label}: passport year ({c['citY']}) is before PR year ({c['prY']}); check this is right")
+        blob = " ".join(str(c.get(f, "")) for f in TEXT_FIELDS)
+        approx += blob.count("approx") + blob.count("verify") + blob.count("[")
+
+    # calculator currencies must have a rate
+    try:
+        calc = load_js_object(CALC)
+        for cid, cfg in calc.items():
+            if cid not in ids:
+                errors.append(f"calculator.js: '{cid}' is not a country id")
+            if cfg.get("cur") not in data.get("rates", {}):
+                errors.append(f"calculator.js: no exchange rate for {cfg.get('cur')} in countries.js 'rates'")
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"calculator.js could not be read: {exc}")
+
+    checked = data.get("checked", "")
+    if re.match(r"\d{4}-\d{2}-\d{2}$", checked):
+        age = (date.today() - date.fromisoformat(checked)).days
+        if age > 180:
+            warnings.append(f"'checked' date is {age} days old; re-verify the rules and update it")
+    else:
+        errors.append("'checked' must be a date like 2026-11-27")
+
+    print(f"{len(countries)} countries, data checked {checked}")
+    print(f"{approx} places still marked approx./verify/[placeholder]")
+    for w in warnings:
+        print("WARNING:", w)
+    for e in errors:
+        print("ERROR:  ", e)
+    print("OK" if not errors else f"{len(errors)} error(s) to fix")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countries: guides and compare · Disha</title>
+<meta name="description" content="Tuition, money to show, work rules, post-study visas, PR, citizenship and dual citizenship for 32 countries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<section class="hero">
+  <div class="container stack" style="--gap:12px">
+    <h1 data-i18n="page.countries.title">32 countries, one honest format</h1>
+    <p class="lead">Tuition, money to show, work rules, post-study visas, years to PR and passport, and whether you keep your Bangladeshi passport. Each fact shows how sure we are. Last checked <span id="checked"></span>.</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="row" style="justify-content:space-between;--align:center">
+    <div class="opts" role="group" aria-label="Region" id="regions"></div>
+    <div class="row" style="--align:center">
+      <label class="check"><input type="checkbox" id="only-dual"> <span>Keep my Bangladeshi passport</span></label>
+      <label class="row small" style="--gap:8px;--align:center">Search <input type="search" id="q" placeholder="Country" style="width:180px"></label>
+    </div>
+  </div>
+
+  <div class="row" style="--gap:24px;--align:flex-start">
+    <div class="country-list side" style="flex:1 1 300px" id="list"></div>
+    <article class="grow card stack" style="--gap:20px;padding:28px" id="detail" aria-live="polite"></article>
+  </div>
+
+  <section class="stack" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Compare up to 3 countries</h2>
+    <p class="small muted" id="cmp-empty">Open a country and press "Add to compare".</p>
+    <div class="table-wrap" id="cmp-wrap" hidden><table id="cmp"></table></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="data/countries.js"></script>
+<script src="data/i18n-bn.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/countries.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where and what should I study? · Disha</title>
+<meta name="description" content="Rank 32 countries on fit, cost and future, and explore your field.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<div id="site-steps" data-step="2"></div>
+
+<section class="hero">
+  <div class="container stack" style="--gap:12px">
+    <span class="badge">Step 2 · About 3 minutes</span>
+    <h1 data-i18n="page.where.title">Which countries fit you, and what should you study?</h1>
+    <p class="lead">We rank all 32 countries on fit, cost and future. You decide what matters most.</p>
+  </div>
+</section>
+
+<main class="container">
+  <section class="stack" aria-labelledby="field-h">
+    <h2 id="field-h" class="section-title"><span class="n">1</span> · Your field</h2>
+    <div class="row" style="--gap:20px;--align:flex-start">
+      <label class="field side" style="flex:1 1 260px">Field you studied or want to study <select id="field"></select></label>
+      <div class="grow card soft stack" style="--gap:10px" id="field-card" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="prefs-h">
+    <h2 id="prefs-h" class="section-title"><span class="n">2</span> · What you need</h2>
+    <div class="qlist" id="questions"></div>
+    <div class="card soft grid" style="--min:240px" id="weights"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="res-h">
+    <h2 id="res-h" class="section-title"><span class="n">3</span> · Your best matches</h2>
+    <ol class="stack" style="--gap:12px;list-style:none;margin:0;padding:0" id="matches" aria-live="polite"></ol>
+    <div class="row" style="--gap:12px">
+      <a class="btn" href="countries.html">Compare these countries</a>
+      <a class="btn secondary" href="cost-visa.html">Next: cost and visa risk</a>
+    </div>
+    <p class="tiny muted">Scores out of 100 from our country data. Nobody pays to rank higher. Scoring rules: assets/js/pages/where.js.</p>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="data/countries.js"></script>
+<script src="data/fields.js"></script>
+<script src="data/i18n-bn.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/where.js"></script>
+</body>
+</html>

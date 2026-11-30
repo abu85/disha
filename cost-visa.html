@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost and visa risk · Disha</title>
+<meta name="description" content="Money you must show, an honest visa-risk check and ways to fund the gap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<div id="site-steps" data-step="3"></div>
+
+<section class="hero">
+  <div class="container stack" style="--gap:12px">
+    <span class="badge">Step 3 · About 4 minutes</span>
+    <h1 data-i18n="page.cost.title">Can you afford it, and will you get the visa?</h1>
+    <p class="lead">See exactly what money you must show, check your visa risk honestly, and find ways to fund the gap.</p>
+    <label class="field" style="max-width:320px;font-size:16px">Country <select id="country"></select></label>
+  </div>
+</section>
+
+<main class="container">
+  <section class="stack" aria-labelledby="funds-h">
+    <h2 id="funds-h" class="section-title"><span class="n">1</span> · Money you must show: <span class="cname"></span></h2>
+    <div class="grid" id="fund-facts"></div>
+    <div class="row">
+      <div class="card side stack" style="--gap:8px;flex:1 1 320px">
+        <h3 style="color:var(--green)">Usually accepted</h3>
+        <ul style="margin:0;padding-left:20px;line-height:1.7"><li>Your own savings account, with history</li><li>A parent's account with a sponsor letter (check the country)</li><li>A bank education loan sanction letter</li><li>A blocked account where required (Germany)</li><li>An official scholarship award letter</li></ul>
+      </div>
+      <div class="card warn side stack" style="--gap:8px;flex:1 1 320px">
+        <h3 style="color:var(--amber)">Never do this</h3>
+        <ul style="margin:0;padding-left:20px;line-height:1.7"><li>Buy a solvency certificate or "arranged" deposit</li><li>Let an agent park money in your account for a week</li><li>Show money you cannot explain the source of</li></ul>
+        <p class="small">Embassies check with banks. Fake documents lead to refusal and can ban you for years.</p>
+      </div>
+    </div>
+    <a href="should-i-go.html#cost" style="font-weight:600">Work out your full cost in taka</a>
+  </section>
+
+  <section class="stack" aria-labelledby="risk-h">
+    <h2 id="risk-h" class="section-title"><span class="n">2</span> · Visa-risk check</h2>
+    <div class="row" style="--gap:24px;--align:flex-start">
+      <div class="grow qlist" id="risk-questions"></div>
+      <aside class="side result stack" id="risk-result" aria-live="polite" style="--gap:12px"></aside>
+    </div>
+  </section>
+
+  <section class="stack" id="fund" aria-labelledby="fund-h">
+    <h2 id="fund-h" class="section-title"><span class="n">3</span> · Ways to fund the gap</h2>
+    <div class="grid">
+      <div class="card green"><h3>Scholarships in <span class="cname"></span></h3><p id="schol" style="margin-top:6px"></p></div>
+      <div class="card"><h3>Paid PhD positions</h3><p style="margin-top:6px">Salaried jobs in much of Europe; tuition-free in most cases.</p></div>
+      <div class="card"><h3>Assistantships</h3><p style="margin-top:6px">US and Canadian universities often waive tuition for teaching or research assistants.</p></div>
+      <div class="card"><h3>Education loans</h3><p style="margin-top:6px">From Bangladeshi banks, or international lenders for some US and Canadian schools. Compare interest first.</p></div>
+      <div class="card"><h3>Sending money legally</h3><p style="margin-top:6px">Open a student file with your bank to send tuition and living costs under Bangladesh Bank rules.</p></div>
+    </div>
+    <div class="row" style="--gap:12px">
+      <a class="btn" href="apply.html">Next: plan your application</a>
+      <a class="btn secondary" id="guide-link" href="countries.html">Open the country guide</a>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="data/countries.js"></script>
+<script src="data/i18n-bn.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/cost-visa.js"></script>
+</body>
+</html>

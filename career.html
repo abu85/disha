@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career after: jobs, PR and passport · Disha</title>
+<meta name="description" content="How long you can stay after graduating, the earliest year for PR and citizenship, and whether you keep your Bangladeshi passport.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<div id="site-steps" data-step="7"></div>
+
+<section class="hero dark">
+  <div class="container stack" style="--gap:12px">
+    <span class="badge dark">Step 7 · What agents never tell you</span>
+    <h1 data-i18n="page.career.title">Jobs, permanent residence and a passport: the real timeline</h1>
+    <p class="lead">How long you can stay after graduating, the earliest year for PR and citizenship, and whether you keep your Bangladeshi passport.</p>
+  </div>
+</section>
+
+<main class="container">
+  <section class="stack" aria-labelledby="calc-h">
+    <h2 id="calc-h" class="section-title"><span class="n">1</span> · PR and passport calculator</h2>
+    <div class="row">
+      <label class="field">Country <select id="country" style="min-width:220px"></select></label>
+      <label class="field">Years of study
+        <select id="years" style="min-width:140px"><option value="1">1 year</option><option value="2" selected>2 years</option><option value="3">3 years</option><option value="4">4 years</option></select>
+      </label>
+    </div>
+    <div class="card stack" style="--gap:18px">
+      <div class="grid" style="--min:200px;--gap:12px" id="stats"></div>
+      <div class="stack" style="--gap:8px">
+        <div class="tbar" id="tbar" role="img" aria-label="Timeline from arrival to citizenship"></div>
+        <div class="row tiny muted" style="justify-content:space-between"><span>Arrival</span><span>Year 5</span><span>Year 10</span><span>Year 15</span></div>
+      </div>
+      <p id="rules"></p>
+      <p class="tiny muted" id="conf"></p>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="rank-h">
+    <div class="row" style="justify-content:space-between;--align:center">
+      <h2 id="rank-h" class="section-title"><span class="n">2</span> · All countries, fastest passport first</h2>
+      <label class="check"><input type="checkbox" id="only-dual"> <span>Only where I keep my Bangladeshi passport</span></label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th>Stay after graduating</th><th>Earliest PR</th><th>Earliest passport</th><th>Keep BD passport</th></tr></thead>
+        <tbody id="rank"></tbody>
+      </table>
+    </div>
+    <p class="tiny muted">Bangladesh allows dual citizenship with 101 approved countries (Europe, the USA, Canada, Australia, New Zealand and others) through a Dual Nationality Certificate; SAARC countries are excluded. "Check" means the country is not confirmed on that list.</p>
+  </section>
+
+  <section class="row" style="--gap:20px">
+    <div class="card stack side" style="--gap:10px;flex:1 1 340px">
+      <h2 style="font-size:24px">Job prospects by field</h2>
+      <p>IT and nursing appear on many shortage lists; medicine, law, pharmacy and teaching need local licences first. Local language often decides jobs outside IT in Germany, Sweden, Japan and Korea.</p>
+      <a href="where.html" style="font-weight:600">Explore your field</a>
+    </div>
+    <div class="card stack side" style="--gap:10px;flex:1 1 340px">
+      <h2 style="font-size:24px">Coming back to Bangladesh</h2>
+      <p>Foreign degrees carry most weight in universities, NGOs and development agencies, multinationals and IT. Check UGC equivalence for jobs that require it.</p>
+      <div class="card dashed small">[Alumni story: returned from which country, which sector, what changed]</div>
+    </div>
+    <div class="card stack side" style="--gap:10px;flex:1 1 340px">
+      <h2 style="font-size:24px">Bringing your family</h2>
+      <ul style="margin:0;padding-left:20px;line-height:1.6">
+        <li>Australia: most family members excluded from student visas from 2 Oct 2026.</li>
+        <li>Hungary: no family reunification on a student permit.</li>
+        <li>South Korea: degree students can rarely bring dependants.</li>
+        <li>Elsewhere: check the country guide; costs rise sharply.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="row" style="--gap:12px">
+    <a class="btn" href="countries.html">Compare countries in full</a>
+    <a class="btn secondary" href="should-i-go.html">Back to Step 1</a>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="data/countries.js"></script>
+<script src="data/i18n-bn.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/career.js"></script>
+</body>
+</html>

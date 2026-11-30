@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avoid study-abroad scams · Disha</title>
+<meta name="description" content="Check an agent before you pay: red-flag checker, verify a university, and what to do if you were cheated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<div id="site-steps" data-step="5"></div>
+
+<section class="hero warn">
+  <div class="container stack" style="--gap:12px">
+    <span class="badge warn">Free for everyone · No sign-in</span>
+    <h1 data-i18n="page.scams.title">Check an agent before you pay a single taka</h1>
+    <p class="lead" style="color:#3B2A16">Bangladesh has no licensing for study-abroad consultancies. Tick what your agent said or asked, and we will tell you how worried to be.</p>
+  </div>
+</section>
+
+<main class="container">
+  <section class="stack" aria-labelledby="flags-h">
+    <h2 id="flags-h" class="section-title"><span class="n" style="color:var(--amber)">1</span> · Red-flag checker</h2>
+    <div class="row" style="--gap:24px;--align:flex-start">
+      <div class="grow qlist" id="flags"></div>
+      <aside class="side result stack" style="--gap:12px" id="verdict" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="verify-h">
+    <h2 id="verify-h" class="section-title"><span class="n" style="color:var(--amber)">2</span> · Verify a university or offer letter</h2>
+    <div class="row" style="--gap:20px;--align:flex-start">
+      <label class="field" style="flex:1 1 240px">Country <select id="country"></select></label>
+      <div class="grow card soft stack" style="--gap:10px">
+        <a id="verify-link" href="#" style="font-weight:600;font-size:16px"></a>
+        <ol style="margin:0;padding-left:22px;line-height:1.7">
+          <li>Find the university on the official list above.</li>
+          <li>Email the admissions office from the address on the university's own website, and ask them to confirm your offer.</li>
+          <li>Check the offer letter is in your name, with your programme and fees.</li>
+          <li>Pay tuition only to the university's own bank account, never to an agent.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="ag-h">
+    <h2 id="ag-h" class="section-title"><span class="n" style="color:var(--amber)">3</span> · Agency directory</h2>
+    <p class="muted" style="max-width:820px">To be listed, an agency must show a trade licence, a real office address and its name on at least one university's own agent list. Reviews come only from students who upload a receipt or offer letter. Complaint counts are public.</p>
+    <div class="grid">
+      <div class="card dashed">[Agency name] · Dhaka<br>Licence checked · Listed by [n] universities<br>Verified reviews: [n] · Complaints: [n]</div>
+      <div class="card dashed">[Agency name] · Chattogram<br>Licence checked · Listed by [n] universities<br>Verified reviews: [n] · Complaints: [n]</div>
+      <div class="card dashed">[Agency name] · Sylhet<br>Not verified yet<br>Report or review this agency</div>
+    </div>
+  </section>
+
+  <section id="cheated" class="card soft stack" aria-labelledby="cheat-h">
+    <h2 id="cheat-h" class="section-title"><span class="n" style="color:var(--amber)">4</span> · I have been cheated: what now?</h2>
+    <ol style="margin:0;padding-left:22px;line-height:1.8">
+      <li>Save everything: receipts, bank slips, chats, call logs, the agent's office address.</li>
+      <li>Send a written refund demand with a deadline, and keep a copy.</li>
+      <li>File a general diary (GD) at your police station, then a case if there is no refund.</li>
+      <li>Report to the CID cyber or economic crime unit if money moved online.</li>
+      <li>Complain to the Directorate of National Consumer Rights Protection.</li>
+      <li>Ask a legal aid organisation for free help.</li>
+      <li>Warn others: report the agency on Disha so its complaint count goes up.</li>
+    </ol>
+    <p class="small muted">General guidance, not legal advice.</p>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="data/countries.js"></script>
+<script src="data/i18n-bn.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/scams.js"></script>
+</body>
+</html>

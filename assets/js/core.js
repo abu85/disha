@@ -1,0 +1,151 @@
+/*
+ * Disha core: shared header, footer, step bar, language toggle, saved progress and helpers.
+ * Every page loads this file after data/countries.js and data/i18n-bn.js.
+ * Pages in a sub-folder set <html data-base="../"> so links still work.
+ */
+(function () {
+  'use strict';
+
+  var BASE = document.documentElement.getAttribute('data-base') || '';
+  var LANG_KEY = 'disha.lang';
+
+  var NAV = [
+    ['should-i-go.html', 'nav.start', 'Start my plan'],
+    ['countries.html', 'nav.countries', 'Countries'],
+    ['scams.html', 'nav.scams', 'Scam checker'],
+    ['cost-visa.html', 'nav.scholarships', 'Scholarships'],
+    ['career.html', 'nav.career', 'PR and passport']
+  ];
+
+  var STEPS = [
+    ['should-i-go.html', 'step.1', 'Should I go?', 'Honest check and return on investment'],
+    ['where.html', 'step.2', 'Where and what?', 'Match countries and fields to you'],
+    ['cost-visa.html', 'step.3', 'Cost and visa', 'Money to show and your visa risk'],
+    ['apply.html', 'step.4', 'Apply', 'Timeline, documents, SOP coach'],
+    ['scams.html', 'step.5', 'Avoid scams', 'Red flags and agency checks'],
+    ['arrive.html', 'step.6', 'Prepare and arrive', 'Before you fly, first 90 days'],
+    ['career.html', 'step.7', 'Career after', 'Jobs, PR and passport']
+  ];
+
+  /* ---------- small helpers ---------- */
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  /* Event delegation: on(container, 'click', '[data-pick]', fn(el, event)) */
+  function on(root, type, selector, fn) {
+    root.addEventListener(type, function (e) {
+      var el = e.target.closest(selector);
+      if (el && root.contains(el)) fn(el, e);
+    });
+  }
+  /* Taka in lakh/crore, the way families talk about money */
+  function tk(v) {
+    var a = Math.abs(v), t;
+    if (a >= 1e7) t = (a / 1e7).toFixed(2) + ' crore';
+    else if (a >= 1e5) t = (a / 1e5).toFixed(1) + ' lakh';
+    else t = Math.round(a).toLocaleString('en-IN');
+    return (v < 0 ? '−Tk ' : 'Tk ') + t;
+  }
+  function num(v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+
+  /* ---------- data ---------- */
+  var DATA = window.DISHA_DATA || { countries: [], rates: {}, checked: '' };
+  function countries() { return DATA.countries; }
+  function country(id) { return DATA.countries.find(function (c) { return c.id === id; }) || DATA.countries[0]; }
+  function keepPassport(c) { return c.renounce ? 'No' : c.bdDual === true ? 'Yes' : 'Check'; }
+  function countryOptions(selected) {
+    return DATA.countries.map(function (c) {
+      return '<option value="' + c.id + '"' + (c.id === selected ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+    }).join('');
+  }
+  /* Country chosen on any page is remembered for the next page */
+  function preferredCountry(fallback) {
+    var q = new URLSearchParams(location.search).get('c');
+    if (q && DATA.countries.some(function (c) { return c.id === q; })) return q;
+    return store.get('country', fallback || 'sweden');
+  }
+
+  /* ---------- saved progress (stays on this device only) ---------- */
+  var store = {
+    get: function (key, fallback) {
+      try { var v = localStorage.getItem('disha.' + key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; }
+    },
+    set: function (key, value) {
+      try { localStorage.setItem('disha.' + key, JSON.stringify(value)); } catch (e) { /* private mode: ignore */ }
+    }
+  };
+
+  /* ---------- language ---------- */
+  var BN = window.DISHA_I18N_BN || {};
+  function lang() { try { return localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { return 'en'; } }
+  function t(key, english) { return lang() === 'bn' && BN[key] ? BN[key] : english; }
+  function applyLang() {
+    var l = lang();
+    document.documentElement.lang = l;
+    $all('[data-i18n]').forEach(function (el) {
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent);
+      var key = el.getAttribute('data-i18n');
+      el.textContent = l === 'bn' && BN[key] ? BN[key] : el.getAttribute('data-en');
+    });
+    $all('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+  }
+  function setLang(l) {
+    try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* ignore */ }
+    applyLang();
+    document.dispatchEvent(new CustomEvent('disha:lang'));
+  }
+
+  /* ---------- layout ---------- */
+  function page() { return location.pathname.split('/').pop() || 'index.html'; }
+  function header() {
+    var here = page();
+    var nav = NAV.map(function (n) {
+      return '<a href="' + BASE + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : '') + ' data-i18n="' + n[1] + '">' + n[2] + '</a>';
+    }).join('');
+    return '<div class="container">' +
+      '<a class="brand" href="' + BASE + 'index.html"><span class="brand-en">Disha</span><span class="brand-bn">দিশা</span></a>' +
+      '<nav class="nav" aria-label="Main">' + nav + '</nav>' +
+      '<div class="lang" role="group" aria-label="Language">' +
+      '<button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>' +
+      '<button type="button" data-lang="en" aria-pressed="true">English</button></div></div>';
+  }
+  function footer() {
+    return '<div class="container"><div style="flex:1 1 320px;min-width:0">' +
+      '<div class="brand-en" style="color:#fff;font-size:20px">Disha</div>' +
+      '<p style="margin-top:8px" data-i18n="footer.disclaimer">Information only, not legal or immigration advice. Every fact links to its official source and shows the date we checked it.</p>' +
+      '<p class="tiny" style="margin-top:8px">Country data checked ' + esc(DATA.checked) + '.</p></div>' +
+      '<nav class="row" style="--gap:20px" aria-label="Footer">' +
+      '<a href="' + BASE + 'index.html#money" data-i18n="footer.about">About and funding</a>' +
+      '<a href="' + BASE + 'scams.html" data-i18n="footer.report">Report a scam</a>' +
+      '<a href="' + BASE + 'countries.html" data-i18n="footer.sources">Sources</a>' +
+      '<a href="mailto:[YOUR EMAIL]" data-i18n="footer.contact">Contact</a></nav></div>';
+  }
+  function stepBar(current) {
+    return '<nav class="container steps" aria-label="Steps">' + STEPS.map(function (s, i) {
+      return '<a href="' + BASE + s[0] + '"' + (i + 1 === current ? ' aria-current="step"' : '') + '>' + (i + 1) + ' · <span data-i18n="' + s[1] + '">' + s[2] + '</span></a>';
+    }).join('') + '</nav>';
+  }
+
+  function init() {
+    var h = $('#site-header'), f = $('#site-footer'), s = $('#site-steps');
+    if (h) { h.className = 'site-header'; h.innerHTML = header(); }
+    if (f) { f.className = 'site-footer'; f.innerHTML = footer(); }
+    if (s) { s.outerHTML = stepBar(Number(s.getAttribute('data-step'))); }
+    on(document, 'click', '.lang button', function (b) { setLang(b.getAttribute('data-lang')); });
+    applyLang();
+  }
+
+  window.Disha = {
+    BASE: BASE, STEPS: STEPS, esc: esc, $: $, $all: $all, on: on, tk: tk, num: num,
+    data: DATA, countries: countries, country: country, countryOptions: countryOptions,
+    keepPassport: keepPassport, preferredCountry: preferredCountry, store: store,
+    t: t, lang: lang, applyLang: applyLang
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
