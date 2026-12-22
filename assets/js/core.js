@@ -83,13 +83,19 @@
   var BN = window.DISHA_I18N_BN || {};
   function lang() { try { return localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { return 'en'; } }
   function t(key, english) { return lang() === 'bn' && BN[key] ? BN[key] : english; }
+  // "{n}" in any translated text becomes the number of countries in data/countries.js.
+  function bnDigits(s) { return String(s).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); }
+  function fillCount(text, l) {
+    var n = (DATA.countries || []).length;
+    return text.indexOf('{n}') < 0 ? text : text.split('{n}').join(l === 'bn' ? bnDigits(n) : String(n));
+  }
   function applyLang() {
     var l = lang();
     document.documentElement.lang = l;
     $all('[data-i18n]').forEach(function (el) {
       if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent);
       var key = el.getAttribute('data-i18n');
-      el.textContent = l === 'bn' && BN[key] ? BN[key] : el.getAttribute('data-en');
+      el.textContent = fillCount(l === 'bn' && BN[key] ? BN[key] : el.getAttribute('data-en'), l);
     });
     $all('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
   }
