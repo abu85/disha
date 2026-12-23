@@ -3,6 +3,7 @@
 What changed on Disha, newest first. Add a line here each time you update the site.
 
 ## 2026-12-23
+- The Countries page is now fully in Bangla when Bangla is on: all facts for all 47 countries, search and compare.
 - The Step 1 cost calculator now covers all countries, with newer exchange rates.
 - Each country shows when it was last checked, and warns after 6 months.
 - New "Report a mistake" link on each country.

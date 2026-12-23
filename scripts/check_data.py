@@ -10,6 +10,7 @@ PR/citizenship years that look reversed, and how many facts are still approximat
 Exit code 1 means something must be fixed.
 """
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -17,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "countries.js"
 CALC = ROOT / "data" / "calculator.js"
+BANGLA = ROOT / "data" / "countries-bn.js"
+BN_FIELDS = ["name", "tuition", "funds", "work", "post", "pr", "cit", "dual", "changes", "schol", "visa", "conf"]
 
 TEXT_FIELDS = ["id", "name", "region", "tuition", "funds", "work", "post", "pr", "cit", "dual",
                "changes", "schol", "visa", "conf", "checked", "src", "verify"]
@@ -32,6 +35,34 @@ def load_js_object(path):
     text = path.read_text(encoding="utf-8")
     start, end = text.index("{"), text.rindex("}")
     return json.loads(text[start:end + 1])
+
+
+def numbers(text):
+    """All numbers in a text, Bangla or English digits, so a translation can be compared."""
+    text = text.translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789"))
+    return sorted(n.strip(".,").replace(",", "") for n in re.findall(r"\d[\d,.]*", text))
+
+
+def check_bangla(countries, errors, warnings):
+    try:
+        bangla = load_js_object(BANGLA)
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"countries-bn.js could not be read: {exc}")
+        return
+    used = set()
+    for c in countries:
+        for text in [c.get(f) for f in BN_FIELDS] + list(c.get("arrive") or []):
+            if not isinstance(text, str) or text in used:
+                continue
+            used.add(text)
+            if text not in bangla:
+                warnings.append(f"{c.get('name')}: no Bangla yet for \"{text}\" (shown in English)")
+            # "million" becomes lakh or crore in Bangla, so those numbers differ on purpose
+            elif "million" not in text and numbers(text) != numbers(bangla[text]):
+                warnings.append(f"{c.get('name')}: numbers differ between \"{text}\" and \"{bangla[text]}\"")
+    old = [k for k in bangla if k not in used]
+    if old:
+        warnings.append(f"countries-bn.js: {len(old)} line(s) no longer used, safe to delete: " + "; ".join(old[:5]))
 
 
 def main():
@@ -106,6 +137,8 @@ def main():
             warnings.append("not in the Step 1 calculator yet: " + ", ".join(missing))
     except Exception as exc:  # noqa: BLE001
         errors.append(f"calculator.js could not be read: {exc}")
+
+    check_bangla(countries, errors, warnings)
 
     if stale:
         warnings.append(f"last checked over {STALE_DAYS} days ago: " + ", ".join(stale))

@@ -71,8 +71,10 @@
   }
   /* When a country was last checked, and whether that is too long ago */
   function fmtDate(iso) {
+    var bn = lang() === 'bn';
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     if (!m) return '';
+    if (bn) return bnDigits(Number(m[3])) + ' ' + ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'][m[2] - 1] + ' ' + bnDigits(m[1]);
     return Number(m[3]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m[2] - 1] + ' ' + m[1];
   }
   function freshness(c) {
@@ -110,6 +112,10 @@
   var BN = window.DISHA_I18N_BN || {};
   function lang() { try { return localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { return 'en'; } }
   function t(key, english) { return lang() === 'bn' && BN[key] ? BN[key] : english; }
+  /* A country fact in Bangla (data/countries-bn.js). Untranslated or changed facts stay in English. */
+  var FACTS_BN = window.DISHA_COUNTRIES_BN || {};
+  function tr(text) { return lang() === 'bn' && FACTS_BN[text] ? FACTS_BN[text] : text; }
+  function digits(v) { return lang() === 'bn' ? bnDigits(v) : String(v); }
   // "{n}" in any translated text becomes the number of countries in data/countries.js.
   function bnDigits(s) { return String(s).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); }
   function fillCount(text, l) {
@@ -124,6 +130,7 @@
       var key = el.getAttribute('data-i18n');
       el.textContent = fillCount(l === 'bn' && BN[key] ? BN[key] : el.getAttribute('data-en'), l);
     });
+    var fd = $('#footer-date'); if (fd) fd.textContent = fmtDate(LATEST);
     $all('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
   }
   function setLang(l) {
@@ -150,7 +157,7 @@
     return '<div class="container"><div style="flex:1 1 320px;min-width:0">' +
       '<div class="brand-en" style="color:#fff;font-size:20px">Disha</div>' +
       '<p style="margin-top:8px" data-i18n="footer.disclaimer">Information only, not legal or immigration advice. Every fact links to its official source and shows the date we checked it.</p>' +
-      '<p class="tiny" style="margin-top:8px">Country data last updated ' + esc(fmtDate(LATEST)) + '.</p></div>' +
+      '<p class="tiny" style="margin-top:8px"><span data-i18n="footer.updated">Country data last updated:</span> <span id="footer-date"></span></p></div>' +
       '<nav class="row" style="--gap:20px" aria-label="Footer">' +
       '<a href="' + BASE + 'index.html#money" data-i18n="footer.about">About and funding</a>' +
       '<a href="' + BASE + 'scams.html" data-i18n="footer.report">Report a scam</a>' +
@@ -176,7 +183,7 @@
     BASE: BASE, STEPS: STEPS, esc: esc, $: $, $all: $all, on: on, tk: tk, num: num,
     data: DATA, countries: countries, country: country, countryOptions: countryOptions,
     freshness: freshness, reportLinks: reportLinks, keepPassport: keepPassport, preferredCountry: preferredCountry, store: store,
-    t: t, lang: lang, applyLang: applyLang
+    t: t, tr: tr, digits: digits, lang: lang, applyLang: applyLang
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

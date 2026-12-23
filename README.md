@@ -40,6 +40,7 @@ disha-site/
 ├── countries/sweden.html   Full hand-written guide (template for other countries)
 ├── data/
 │   ├── countries.js        ALL country facts — the file you will edit most
+│   ├── countries-bn.js     Bangla for the country facts
 │   ├── calculator.js       Starting numbers for the Step 1 calculator
 │   ├── fields.js           Study fields for Step 2
 │   └── i18n-bn.js          Bangla text for the language toggle
@@ -87,10 +88,13 @@ The rules are plain code at the top of each page script, with comments:
 - Step 5 red flags → `FLAGS` in `assets/js/pages/scams.js`
 - Step 4 timeline and country tips → `STEPS` and `COUNTRY` in `assets/js/pages/apply.js`
 
+### Update the Bangla for a country fact
+`data/countries-bn.js` holds one line per fact: the exact English text, then the Bangla. When you change an English fact, its Bangla line stops matching and the site shows the new English, so nobody reads an old fact in Bangla. To fix it, find the old English line, replace the English with the new text and update the Bangla. `python scripts/check_data.py` lists every fact without Bangla, and every line where the numbers in the two languages differ.
+
 ### Translate into Bangla
 1. Add `data-i18n="some.key"` to the element in the HTML, e.g. `<h2 data-i18n="home.stories">From students who went</h2>`.
 2. Add the same key with the Bangla text in `data/i18n-bn.js`.
-The English stays in the HTML, so untranslated text simply shows in English. Text built by the page scripts can use `Disha.t('key', 'English text')`. Have a native speaker review `i18n-bn.js` before launch: it is a draft.
+The English stays in the HTML, so untranslated text simply shows in English. Text built by the page scripts can use `Disha.t('key', 'English text')`. Have a native speaker review `i18n-bn.js` and `countries-bn.js`: they are drafts.
 
 ### Change colours or fonts
 Edit the variables at the top of `assets/css/style.css` (`--green`, `--amber`, `--font`, …).
