@@ -5,7 +5,7 @@
   var REGIONS = ['All', 'Europe', 'Americas', 'Asia', 'Middle East', 'Oceania'];
   var s = { region: 'All', onlyDual: false, q: '', sel: D.preferredCountry('sweden'), cmp: D.store.get('compare', []) || [] };
 
-  function sure(t) { return /verified/i.test(t) && !/approximate|needs your/i.test(t); }
+  function sure(t) { return /verified/i.test(t) && !/approximate|pending/i.test(t); }
   function yrs(v) { return v ? 'Year ' + v : 'Not realistic'; }
 
   function renderRegions() {
@@ -20,12 +20,18 @@
       return '<button type="button" class="country-btn" data-c="' + c.id + '" aria-pressed="' + (c.id === s.sel) + '"><b>' + esc(c.name) + '</b><span>' + esc(c.region) + '</span></button>';
     }).join('') : '<p class="muted">No country matches.</p>';
   }
+  function dateLine(c) {
+    var f = D.freshness(c);
+    return f.verified ? 'Last checked ' + f.date : 'Added ' + f.date + ', not yet verified';
+  }
   function renderDetail() {
     var c = D.country(s.sel), keep = D.keepPassport(c), inCmp = s.cmp.indexOf(c.id) >= 0;
     var facts = [['Tuition per year', c.tuition], ['Money to show', c.funds], ['Work while studying', c.work], ['After graduating', c.post], ['Permanent residence', c.pr], ['Citizenship', c.cit], ['Dual citizenship (country)', c.dual], ['Visa signal for Bangladesh', c.visa]];
     document.title = c.name + ' guide · Disha';
     D.$('#detail').innerHTML =
       '<div class="row" style="justify-content:space-between;--align:baseline"><h2 style="font-size:34px">' + esc(c.name) + '</h2><span class="tag' + (sure(c.conf) ? '' : ' warn') + '">' + esc(c.conf) + '</span></div>' +
+      '<p class="small muted" id="checked">' + esc(dateLine(c)) + '</p>' +
+      (D.freshness(c).stale ? '<div class="notice stale"><strong>This may be out of date.</strong> We last checked it more than 6 months ago. Use the official source below before you decide anything.</div>' : '') +
       '<div class="notice warn"><strong>Recent changes:</strong> ' + esc(c.changes) + '</div>' +
       '<div class="grid" style="--min:220px;--gap:12px">' + facts.map(function (f) { return '<div class="fact"><div class="label">' + f[0] + '</div><div class="value">' + esc(f[1]) + '</div></div>'; }).join('') + '</div>' +
       '<div class="grid" style="--min:200px;--gap:12px">' +
@@ -39,16 +45,23 @@
       '<a href="' + esc(c.verify) + '" style="font-weight:600" rel="noopener">Check a university is real</a>' +
       (c.id === 'sweden' ? '<a href="countries/sweden.html" style="font-weight:600">Read the full Sweden guide</a>' : '') +
       '<a href="career.html?c=' + c.id + '" style="font-weight:600">PR timeline</a>' +
-      '<button type="button" class="opt" style="margin-left:auto" data-cmp="' + c.id + '" aria-pressed="' + inCmp + '">' + (inCmp ? 'Remove from compare' : 'Add to compare') + '</button></div>';
+      '<button type="button" class="opt" style="margin-left:auto" data-cmp="' + c.id + '" aria-pressed="' + inCmp + '">' + (inCmp ? 'Remove from compare' : 'Add to compare') + '</button></div>' + reportBox(c);
+  }
+  function reportBox(c) {
+    var r = D.reportLinks(c);
+    var link = function (href, text) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener" style="font-weight:600">' + text + '</a>'; };
+    return '<div class="notice report" id="report"><strong>See something wrong or out of date?</strong> ' +
+      (r.form ? link(r.form, 'Report a mistake') + ' (no account needed), or ' + link(r.github, 'report it on GitHub') + '.'
+        : link(r.github, 'Report a mistake') + ' on GitHub (free account needed). An official link helps us fix it faster.') + '</div>';
   }
   function renderCompare() {
     var cm = s.cmp.map(function (id) { return D.countries().find(function (x) { return x.id === id; }); }).filter(Boolean);
     D.$('#cmp-empty').hidden = cm.length > 0;
     D.$('#cmp-wrap').hidden = cm.length === 0;
     if (!cm.length) return;
-    var rows = [['Tuition', 'tuition'], ['Money to show', 'funds'], ['Work while studying', 'work'], ['After graduating', 'post'], ['PR', 'pr'], ['Citizenship', 'cit'], ['Keep BD passport', null], ['Scholarships', 'schol']];
+    var rows = [['Tuition', 'tuition'], ['Money to show', 'funds'], ['Work while studying', 'work'], ['After graduating', 'post'], ['PR', 'pr'], ['Citizenship', 'cit'], ['Keep BD passport', null], ['Scholarships', 'schol'], ['Last checked', 'checked']];
     D.$('#cmp').innerHTML = '<thead><tr><th style="width:22%">Fact</th>' + cm.map(function (c) { return '<th>' + esc(c.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + cm.map(function (c) { return '<td>' + esc(r[1] ? c[r[1]] : D.keepPassport(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+      rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + cm.map(function (c) { return '<td>' + esc(r[1] === 'checked' ? dateLine(c) : r[1] ? c[r[1]] : D.keepPassport(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
   }
   function select(id) {
     s.sel = id; D.store.set('country', id);
@@ -56,7 +69,6 @@
     renderList(); renderDetail();
   }
 
-  D.$('#checked').textContent = D.data.checked;
   D.on(document, 'click', '[data-region]', function (b) { s.region = b.getAttribute('data-region'); renderRegions(); renderList(); });
   D.on(document, 'click', '[data-c]', function (b) { select(b.getAttribute('data-c')); });
   D.on(document, 'click', '[data-cmp]', function (b) {

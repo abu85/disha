@@ -7,8 +7,7 @@ double quotes, `true` / `false` / `null`, no comma after the last item. Run `pyt
 
 | Key | Meaning |
 |---|---|
-| `checked` | Date the whole dataset was last verified, `YYYY-MM-DD`. Shown in the footer. |
-| `rates` | Taka per unit of each currency, plus a `note` with the source and date. Used by the Step 1 calculator. |
+| `rates` | Taka per unit of each currency, plus a `note` with the source and date. Currencies listed in `market` show `marketNote` instead (Bangladesh Bank does not publish them). Used by the Step 1 calculator. |
 | `countries` | List of countries (below). |
 
 ## Each country
@@ -30,6 +29,7 @@ double quotes, `true` / `false` / `null`, no comma after the last item. Run `pyt
 | `schol` | Main scholarships | Countries, Step 3 |
 | `visa` | Any published refusal rate or visa signal for Bangladeshi applicants | Countries, Step 3 |
 | `conf` | How sure we are: `Verified Nov 2026`, `Approximate; verify`, … Rows containing "verified" (and not "approximate") get a green tag | Countries |
+| `checked` | Date you last checked **this country**, `YYYY-MM-DD`. After 180 days the page shows an "out of date" warning | Countries, footer |
 | `src` | Official government page (https) | Countries, Step 4, Step 7 |
 | `verify` | Official list of recognised universities (https) | Countries, Step 5 |
 | `arrive` | List of first steps after landing | Countries, Step 6 |
@@ -59,6 +59,6 @@ Write `(approx.)` after anything you have not checked on an official page, so th
 
 ## Other data files
 
-- `data/calculator.js`: starting numbers for the cost calculator per country (`cur`, `tuition`, `living`, notes, `longRoute`).
+- `data/calculator.js`: starting numbers for the cost calculator per country (`cur`, `tuition`, `living`, notes, and `funded` when the numbers assume a full scholarship).
 - `data/fields.js`: study fields (`name`, `jobs`, `licence`, `note`).
 - `data/i18n-bn.js`: Bangla text, keyed by the `data-i18n` attribute in the HTML.

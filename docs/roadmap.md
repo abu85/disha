@@ -16,7 +16,6 @@ What exists now is **version 1**: a static site with every tool working in the b
 
 ## Phase 3 · Data you can maintain together (months 2–4)
 - Keep facts in the shared Country Database sheet and export them to `data/countries.js` with a small script (CSV → JSON), so reviewers edit a sheet, not code.
-- Add a `lastChecked` date per country and show a yellow "check official site" badge when it is older than 6 months.
 
 ## Phase 4 · Accounts and community (months 4–8, needs a backend)
 - Optional sign-in so plans sync across phone and laptop (Supabase or Firebase have free tiers).

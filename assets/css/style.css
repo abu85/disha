@@ -139,6 +139,8 @@ main.container { padding-top: 32px; padding-bottom: 32px; display: flex; flex-di
 .notice { border-radius: 12px; padding: 12px 16px; font-size: 15px; }
 .notice.warn { background: var(--amber-bg); border: 1px solid var(--amber-line); color: #3B2A16; }
 .notice.warn strong { color: var(--amber); }
+.notice.stale { background: var(--yellow-soft, #FFF4C2); border: 1px solid var(--yellow, #FECC02); }
+.notice.report { background: var(--soft-2); border: 1px solid var(--line); }
 .summary { background: var(--dark); color: #E6EFEA; border-radius: 16px; padding: 24px; }
 .summary .total { font-family: var(--font-head); font-weight: 700; font-size: 44px; color: #fff; line-height: 1; }
 .summary dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }

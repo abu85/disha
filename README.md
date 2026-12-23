@@ -60,7 +60,7 @@ Each page loads, in order: `data/countries.js` → (other data) → `data/i18n-b
 1. Open `data/countries.js` and find the country (search for `"id":"canada"`).
 2. Edit the value. Keep the double quotes and commas exactly as they are.
 3. Update `"conf"` to say how sure you are, e.g. `"Verified Jan 2027"`.
-4. Change `"checked"` at the top to today's date when you re-verify everything.
+4. Change that country's `"checked"` to today's date, e.g. `"2027-01-15"`. Students see it on the page, and after 6 months the page warns that the country may be out of date.
 5. Run `python scripts/check_data.py` and fix anything marked ERROR.
 
 Every field is explained in **`docs/data-guide.md`**.
@@ -74,7 +74,10 @@ You don't need to change any country counts: page text such as "{n} countries" f
 Copy `countries/sweden.html` to `countries/<id>.html`, replace the text, then link it: in `assets/js/pages/countries.js` and `home.js`, look for `c.id === 'sweden'` and add your country the same way.
 
 ### Update exchange rates
-In `data/countries.js` → `"rates"`. Use Bangladesh Bank's daily rate sheet (bb.org.bd → Exchange rate) and update `"note"` with the date.
+In `data/countries.js` → `"rates"`. Use Bangladesh Bank's daily rate sheet (bb.org.bd → Exchange rate) and update `"note"` with the date. It does not list every currency: the ones in `"market"` come from a currency website, and `"marketNote"` holds their date.
+
+### Handle mistake reports
+Each country has a **Report a mistake** link that opens a filled-in issue in your GitHub repository (Issues tab). Readers need a GitHub account for that. To also accept reports without one, make a Google Form and paste its link into `REPORT.form` at the top of `assets/js/core.js`.
 
 ### Change the advice the tools give
 The rules are plain code at the top of each page script, with comments:
@@ -150,7 +153,7 @@ Edit files → check locally → `git add . && git commit -m "Update Canada rule
 Rules change often (15 of the first 32 countries changed something in 2025–26). A light routine:
 - **Monthly:** check the official sites of the 10 most popular countries; update facts, `conf` and `changes`.
 - **When news breaks** (a visa rule, a scam wave): update the country and the home page scam alert.
-- **Every 6 months:** re-verify everything and update `"checked"`. The checker warns when it is older than 180 days.
+- **Every 6 months:** re-verify every country and update its `"checked"` date. The checker lists countries older than 180 days.
 
 See **`docs/roadmap.md`** for what to build next.
 

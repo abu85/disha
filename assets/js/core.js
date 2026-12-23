@@ -9,6 +9,11 @@
   var BASE = document.documentElement.getAttribute('data-base') || '';
   var LANG_KEY = 'disha.lang';
 
+  // Where "Report a mistake" goes. repo: your GitHub repository (readers need a free GitHub account).
+  // form: optional Google Form link for readers without one. {country} in the link becomes the country name.
+  var REPORT = { repo: 'abu85/disha', form: '' };
+  var STALE_DAYS = 180; // a country checked longer ago than this shows a warning
+
   var NAV = [
     ['should-i-go.html', 'nav.start', 'Start my plan'],
     ['countries.html', 'nav.countries', 'Countries'],
@@ -53,14 +58,36 @@
   function num(v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
 
   /* ---------- data ---------- */
-  var DATA = window.DISHA_DATA || { countries: [], rates: {}, checked: '' };
+  var DATA = window.DISHA_DATA || { countries: [], rates: {} };
+  // The newest per-country date, for the footer
+  var LATEST = DATA.countries.reduce(function (m, c) { return c.checked > m ? c.checked : m; }, '');
   function countries() { return DATA.countries; }
   function country(id) { return DATA.countries.find(function (c) { return c.id === id; }) || DATA.countries[0]; }
   function keepPassport(c) { return c.renounce ? 'No' : c.bdDual === true ? 'Yes' : 'Check'; }
   function countryOptions(selected) {
-    return DATA.countries.map(function (c) {
+    return DATA.countries.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (c) {
       return '<option value="' + c.id + '"' + (c.id === selected ? ' selected' : '') + '>' + esc(c.name) + '</option>';
     }).join('');
+  }
+  /* When a country was last checked, and whether that is too long ago */
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return Number(m[3]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m[2] - 1] + ' ' + m[1];
+  }
+  function freshness(c) {
+    var days = Math.floor((Date.now() - Date.parse(c.checked)) / 864e5);
+    return { date: fmtDate(c.checked), verified: /verified/i.test(c.conf), stale: !(days <= STALE_DAYS) };
+  }
+  /* Links for "Report a mistake", filled in with the country and what the site says now */
+  function reportLinks(c) {
+    var url = location.href.split(/[?#]/)[0] + '?c=' + c.id;
+    var body = 'Country: ' + c.name + '\nPage: ' + url + '\nLast checked on Disha: ' + c.checked +
+      '\n\nWhat is wrong?\n\n\nWhat is correct?\n\n\nOfficial link that shows it:\n';
+    return {
+      github: 'https://github.com/' + REPORT.repo + '/issues/new?title=' + encodeURIComponent('Mistake: ' + c.name) + '&body=' + encodeURIComponent(body),
+      form: REPORT.form ? REPORT.form.split('{country}').join(encodeURIComponent(c.name)) : ''
+    };
   }
   /* Country chosen on any page is remembered for the next page */
   function preferredCountry(fallback) {
@@ -123,7 +150,7 @@
     return '<div class="container"><div style="flex:1 1 320px;min-width:0">' +
       '<div class="brand-en" style="color:#fff;font-size:20px">Disha</div>' +
       '<p style="margin-top:8px" data-i18n="footer.disclaimer">Information only, not legal or immigration advice. Every fact links to its official source and shows the date we checked it.</p>' +
-      '<p class="tiny" style="margin-top:8px">Country data checked ' + esc(DATA.checked) + '.</p></div>' +
+      '<p class="tiny" style="margin-top:8px">Country data last updated ' + esc(fmtDate(LATEST)) + '.</p></div>' +
       '<nav class="row" style="--gap:20px" aria-label="Footer">' +
       '<a href="' + BASE + 'index.html#money" data-i18n="footer.about">About and funding</a>' +
       '<a href="' + BASE + 'scams.html" data-i18n="footer.report">Report a scam</a>' +
@@ -148,7 +175,7 @@
   window.Disha = {
     BASE: BASE, STEPS: STEPS, esc: esc, $: $, $all: $all, on: on, tk: tk, num: num,
     data: DATA, countries: countries, country: country, countryOptions: countryOptions,
-    keepPassport: keepPassport, preferredCountry: preferredCountry, store: store,
+    freshness: freshness, reportLinks: reportLinks, keepPassport: keepPassport, preferredCountry: preferredCountry, store: store,
     t: t, lang: lang, applyLang: applyLang
   };
 
