@@ -10,7 +10,6 @@ PR/citizenship years that look reversed, and how many facts are still approximat
 Exit code 1 means something must be fixed.
 """
 import json
-import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -20,7 +19,8 @@ DATA = ROOT / "data" / "countries.js"
 CALC = ROOT / "data" / "calculator.js"
 
 TEXT_FIELDS = ["id", "name", "region", "tuition", "funds", "work", "post", "pr", "cit", "dual",
-               "changes", "schol", "visa", "conf", "src", "verify"]
+               "changes", "schol", "visa", "conf", "checked", "src", "verify"]
+STALE_DAYS = 180
 INT_FIELDS = {"tb": (0, 3), "lb": (1, 3), "en": (1, 2), "psm": (0, 60), "hrs": (0, 40)}
 YEAR_FIELDS = ["prY", "citY"]  # number or null
 BOOL_FIELDS = ["cold", "muslim", "renounce", "scholStrong"]
@@ -44,6 +44,7 @@ def main():
         return 1
 
     countries = data.get("countries", [])
+    stale = []
     ids = set()
     approx = 0
     for i, c in enumerate(countries):
@@ -73,6 +74,14 @@ def main():
         for f in ("src", "verify"):
             if isinstance(c.get(f), str) and not c[f].startswith("https://"):
                 warnings.append(f"{label}: '{f}' should start with https://")
+        try:
+            age = (date.today() - date.fromisoformat(c.get("checked", ""))).days
+            if age < -1:
+                errors.append(f"{label}: 'checked' is in the future ({c['checked']})")
+            elif age > STALE_DAYS:
+                stale.append(label)
+        except (TypeError, ValueError):
+            errors.append(f"{label}: 'checked' must be a date like 2026-12-23")
         if c.get("id") in ids:
             errors.append(f"{label}: duplicate id '{c.get('id')}'")
         ids.add(c.get("id"))
@@ -89,18 +98,19 @@ def main():
                 errors.append(f"calculator.js: '{cid}' is not a country id")
             if cfg.get("cur") not in data.get("rates", {}):
                 errors.append(f"calculator.js: no exchange rate for {cfg.get('cur')} in countries.js 'rates'")
+            for f in ("tuition", "living"):
+                if not isinstance(cfg.get(f), (int, float)) or cfg[f] < 0:
+                    errors.append(f"calculator.js: {cid} '{f}' must be a number")
+        missing = [c["name"] for c in countries if c.get("id") not in calc]
+        if missing:
+            warnings.append("not in the Step 1 calculator yet: " + ", ".join(missing))
     except Exception as exc:  # noqa: BLE001
         errors.append(f"calculator.js could not be read: {exc}")
 
-    checked = data.get("checked", "")
-    if re.match(r"\d{4}-\d{2}-\d{2}$", checked):
-        age = (date.today() - date.fromisoformat(checked)).days
-        if age > 180:
-            warnings.append(f"'checked' date is {age} days old; re-verify the rules and update it")
-    else:
-        errors.append("'checked' must be a date like 2026-11-27")
+    if stale:
+        warnings.append(f"last checked over {STALE_DAYS} days ago: " + ", ".join(stale))
 
-    print(f"{len(countries)} countries, data checked {checked}")
+    print(f"{len(countries)} countries")
     print(f"{approx} places still marked approx./verify/[placeholder]")
     for w in warnings:
         print("WARNING:", w)

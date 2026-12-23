@@ -36,15 +36,24 @@
 
   /* ---------- calculator ---------- */
   function calcCountries() {
-    D.$('#calc-country').innerHTML = Object.keys(CALC).map(function (id) {
-      return '<option value="' + id + '">' + esc(D.country(id).name) + '</option>';
-    }).join('');
+    D.$('#calc-country').innerHTML = D.countryOptions();
+    // A country without calculator numbers yet (data/calculator.js) is left out
+    D.$all('#calc-country option').forEach(function (o) { if (!CALC[o.value]) o.remove(); });
   }
   function loadCountryDefaults(id) {
     var c = CALC[id];
     form.tuition.value = c.tuition;
     form.living.value = c.living;
   }
+  /* Part-time income and savings are typed in the old currency: convert them when the country changes */
+  var lastCur = null;
+  function convertTyped(cur) {
+    if (lastCur && lastCur !== cur) ['partTime', 'savings'].forEach(function (k) {
+      if (num(form[k].value)) form[k].value = Math.round(num(form[k].value) * RATES[lastCur] / RATES[cur]);
+    });
+    lastCur = cur;
+  }
+  function rateNote(cur) { return (RATES.market || []).indexOf(cur) >= 0 ? RATES.marketNote : RATES.note; }
   function values() {
     var v = {};
     Array.prototype.forEach.call(form.elements, function (el) { if (el.name) v[el.name] = el.value; });
@@ -77,11 +86,17 @@
     if (answered < 8) return out(false, 'Almost there', 'Answer all 8 statements to see your result', [answered + ' of 8 answered.'], 'Back to the statements', '#why');
     if (pressure && !motivated) return out(true, 'Rethink', 'Your reasons sound like pressure, not a plan', ['You agreed with family pressure or escaping unemployment, but with none of the study or career reasons.', 'Compare strong programmes and jobs at home first.'], 'Read stories from students', 'index.html#stories');
     if (r.budget > 0 && r.budget < r.total * 0.6) return out(true, 'Go, with conditions', 'Go only with a full scholarship', ['Your budget covers less than 60% of the cost in ' + r.name + '.', 'Look at scholarship-led and tuition-free countries.'], 'Find scholarships', 'cost-visa.html#fund');
-    if (r.budget > 0 && r.budget < r.total) return out(true, 'Go, with conditions', 'Go, but to a cheaper country', ['You are ' + tk(r.total - r.budget) + ' short for ' + r.name + '.', 'Germany has free tuition at most public universities.'], 'Compare cheaper countries', 'where.html');
+    if (r.budget > 0 && r.budget < r.total) return out(true, 'Go, with conditions', 'Go, but to a cheaper country', ['You are ' + tk(r.total - r.budget) + ' short for ' + r.name + '.'].concat(r.id === 'germany' ? [] : ['Germany has free tuition at most public universities.']), 'Compare cheaper countries', 'where.html');
     if (unready) return out(false, 'Not yet', 'Go later: prepare for 6 to 12 months first', ['You were unsure about living alone or a hard start.', 'Use the time for IELTS, savings and work experience.'], 'Get my preparation plan', 'apply.html');
-    if (agree(3) && r.c.longRoute) return out(false, 'Go, but choose carefully', 'Choose a country with a clearer path to settle', ['You want to settle, but ' + r.name + ' needs about 10 years for PR and you must give up your Bangladeshi passport to naturalise.'], 'Compare PR routes', 'career.html');
+    if (agree(3)) {
+      var ct = D.country(r.id), why = '';
+      if (!ct.prY && r.id !== 'usa') why = r.name + ' rarely gives permanent residence to people who come as students.';
+      else if (ct.prY >= 10 && ct.renounce) why = r.name + ' needs about 10 years for PR and you must give up your Bangladeshi passport to naturalise.';
+      if (why) return out(false, 'Go, but choose carefully', 'Choose a country with a clearer path to settle', ['You want to settle, but ' + why], 'Compare PR routes', 'career.html');
+    }
     var reasons = ['Your reasons are about study and career.'];
     reasons.push(r.budget > 0 ? 'Your budget covers the estimate for ' + r.name + '.' : 'Add your family budget above to check it covers the cost.');
+    if (r.c.funded) reasons.push('The estimate for ' + r.name + ' only works if you win the full scholarship.');
     return out(false, 'Your result', 'Go: start choosing where and what', reasons, 'Go to step 2: Where and what?', 'where.html');
   }
   function out(warn, kicker, title, reasons, nextLabel, nextHref) {
@@ -92,9 +107,10 @@
   function update() {
     var r = compute();
     D.$all('.cur').forEach(function (el) { el.textContent = r.c.cur; });
-    D.$('#rate-note').textContent = '1 ' + r.c.cur + ' = Tk ' + r.rate + ' (' + RATES.note + ')';
+    D.$('#rate-note').textContent = '1 ' + r.c.cur + ' = Tk ' + r.rate + ' (' + rateNote(r.c.cur) + ')';
     D.$('#tuition-note').textContent = r.c.tuitionNote;
     D.$('#living-note').textContent = r.c.livingNote;
+    D.$('#sum-funded').hidden = !r.c.funded;
     D.$('#sum-country').textContent = r.name;
     D.$('#sum-total').textContent = tk(r.total);
     D.$('#sum-lines').innerHTML = r.lines.map(function (l) { return '<div><dt>' + l[0] + '</dt><dd>' + tk(l[1]) + '</dd></div>'; }).join('');
@@ -122,7 +138,7 @@
   });
   D.$('#paid-agent').addEventListener('change', function (e) { state.paidAgent = e.target.checked; update(); });
   form.addEventListener('input', update);
-  D.$('#calc-country').addEventListener('change', function (e) { loadCountryDefaults(e.target.value); update(); });
+  D.$('#calc-country').addEventListener('change', function (e) { convertTyped(CALC[e.target.value].cur); loadCountryDefaults(e.target.value); update(); });
   D.on(document, 'click', '#reset', function () {
     D.store.set('step1', {}); state = { answers: {}, paidAgent: false, form: null };
     form.reset(); D.$('#paid-agent').checked = false; loadCountryDefaults(form.country.value); renderStatements(); update();
@@ -139,5 +155,7 @@
     form.country.value = CALC[pref] ? pref : 'sweden';
     loadCountryDefaults(form.country.value);
   }
+  if (!CALC[form.country.value]) { form.country.value = 'sweden'; loadCountryDefaults('sweden'); }
+  lastCur = CALC[form.country.value].cur;
   update();
 })();

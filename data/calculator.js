@@ -1,14 +1,55 @@
 // Starting values for the Step 1 cost calculator. Students can change every number on the page.
 // Keep this valid JSON after the "=" (double quotes, no trailing commas) so scripts/check_data.py can read it.
 // cur: must match a currency in "rates" in data/countries.js.
+// tuition: per year. living: per month. Both in "cur".
 // tuitionNote / livingNote: where the number comes from. Write "Example" when it is not official.
-// longRoute: true when PR takes about 10 years and you must give up your Bangladeshi passport to naturalise.
+// funded: true when the numbers only make sense with a full scholarship; the page then says so.
 window.DISHA_CALC = {
-  "sweden":    { "cur": "SEK", "tuition": 150000, "living": 10000, "tuitionNote": "Example; real range on the Sweden page", "livingNote": "Example; use the Migrationsverket figure", "longRoute": false },
-  "germany":   { "cur": "EUR", "tuition": 600, "living": 992, "tuitionNote": "Semester fees, approx.; free tuition in most states", "livingNote": "Blocked account: €992/month (2026)", "longRoute": false },
-  "uk":        { "cur": "GBP", "tuition": 18000, "living": 1171, "tuitionNote": "Example", "livingNote": "Visa figure outside London (verify)", "longRoute": false },
-  "canada":    { "cur": "CAD", "tuition": 30000, "living": 1954, "tuitionNote": "Example", "livingNote": "CA$23,448 a year ÷ 12 (from 1 Sep 2026)", "longRoute": false },
-  "australia": { "cur": "AUD", "tuition": 40000, "living": 2476, "tuitionNote": "Example", "livingNote": "AUD 29,710 a year ÷ 12", "longRoute": false },
-  "japan":     { "cur": "JPY", "tuition": 540000, "living": 120000, "tuitionNote": "National universities, approx.", "livingNote": "Example", "longRoute": true },
-  "usa":       { "cur": "USD", "tuition": 35000, "living": 1500, "tuitionNote": "Example", "livingNote": "Example; your I-20 shows the real figure", "longRoute": false }
+  "sweden": {"cur": "SEK", "tuition": 150000, "living": 10656, "tuitionNote": "Example from the SEK 80,000–295,000 range", "livingNote": "Migrationsverket's figure for 2026"},
+  "germany": {"cur": "EUR", "tuition": 600, "living": 992, "tuitionNote": "Semester fees, approx.; free tuition in most states", "livingNote": "Blocked account: €992/month (2026)"},
+  "uk": {"cur": "GBP", "tuition": 18000, "living": 1171, "tuitionNote": "Example", "livingNote": "Visa figure outside London (verify)"},
+  "ireland": {"cur": "EUR", "tuition": 17500, "living": 833, "tuitionNote": "Middle of €10,000–25,000 (approx.)", "livingNote": "€10,000 a year to show ÷ 12; Dublin costs more"},
+  "finland": {"cur": "EUR", "tuition": 14000, "living": 800, "tuitionNote": "Middle of €8,000–20,000 (approx.)", "livingNote": "Money to show: €800/month"},
+  "denmark": {"cur": "DKK", "tuition": 82500, "living": 7426, "tuitionNote": "Middle of DKK 45,000–120,000", "livingNote": "Money to show: DKK 7,426/month (2026)"},
+  "norway": {"cur": "NOK", "tuition": 200000, "living": 15488, "tuitionNote": "Middle of NOK 100,000–300,000 (approx.)", "livingNote": "Money to show: NOK 15,488/month"},
+  "netherlands": {"cur": "EUR", "tuition": 15000, "living": 1100, "tuitionNote": "Middle of €10,000–20,000 (approx.)", "livingNote": "Money to show, approx."},
+  "france": {"cur": "EUR", "tuition": 3941, "living": 615, "tuitionNote": "Public master's fee 2026–27; bachelor's is €2,895", "livingNote": "Money to show; Paris costs much more"},
+  "italy": {"cur": "EUR", "tuition": 2000, "living": 848, "tuitionNote": "Middle of €0–4,000, based on family income (approx.)", "livingNote": "€10,179.85 a year to show ÷ 12"},
+  "spain": {"cur": "EUR", "tuition": 2500, "living": 600, "tuitionNote": "Middle of €1,000–4,000 (approx.)", "livingNote": "Money to show; Madrid and Barcelona cost more"},
+  "portugal": {"cur": "EUR", "tuition": 4000, "living": 920, "tuitionNote": "Middle of €1,000–7,000 (approx.)", "livingNote": "Money to show: €920/month (2026)"},
+  "hungary": {"cur": "EUR", "tuition": 6000, "living": 550, "tuitionNote": "Middle of €2,000–10,000; free with Stipendium Hungaricum", "livingNote": "About HUF 200,000/month to show, in euros"},
+  "poland": {"cur": "EUR", "tuition": 4000, "living": 570, "tuitionNote": "Middle of €2,000–6,000 (approx.)", "livingNote": "Example; the amount to show is lower than real costs"},
+  "czech": {"cur": "EUR", "tuition": 6000, "living": 580, "tuitionNote": "Middle of €2,000–10,000 in English; free in Czech", "livingNote": "Example; the amount to show is lower than real costs"},
+  "austria": {"cur": "EUR", "tuition": 2900, "living": 1300, "tuitionNote": "Two semesters at about €1,450", "livingNote": "Money to show, approx."},
+  "usa": {"cur": "USD", "tuition": 35000, "living": 1500, "tuitionNote": "Example", "livingNote": "Example; your I-20 shows the real figure"},
+  "canada": {"cur": "CAD", "tuition": 30000, "living": 1954, "tuitionNote": "Example", "livingNote": "CA$23,448 a year ÷ 12 (from 1 Sep 2026)"},
+  "australia": {"cur": "AUD", "tuition": 40000, "living": 2476, "tuitionNote": "Example", "livingNote": "AUD 29,710 a year ÷ 12"},
+  "newzealand": {"cur": "NZD", "tuition": 35000, "living": 1667, "tuitionNote": "Middle of NZ$25,000–45,000 (approx.)", "livingNote": "NZ$20,000 a year to show ÷ 12"},
+  "japan": {"cur": "JPY", "tuition": 540000, "living": 120000, "tuitionNote": "National universities, approx.", "livingNote": "Example"},
+  "korea": {"cur": "KRW", "tuition": 12000000, "living": 1667000, "tuitionNote": "Middle of KRW 8–16 million (approx.)", "livingNote": "KRW 20 million to show ÷ 12 (approx.)"},
+  "china": {"cur": "CNY", "tuition": 30000, "living": 3000, "tuitionNote": "Middle of CNY 20,000–40,000 (approx.)", "livingNote": "Example; Beijing and Shanghai cost more"},
+  "malaysia": {"cur": "MYR", "tuition": 27500, "living": 2000, "tuitionNote": "Middle of MYR 15,000–40,000 (approx.)", "livingNote": "Common student budget; Kuala Lumpur can cost more"},
+  "singapore": {"cur": "SGD", "tuition": 35000, "living": 1800, "tuitionNote": "Middle of SGD 20,000–50,000 (approx.)", "livingNote": "Low end of NUS's typical student budget"},
+  "taiwan": {"cur": "TWD", "tuition": 150000, "living": 20000, "tuitionNote": "Middle of TWD 100,000–200,000 (approx.)", "livingNote": "Example; Taipei costs more"},
+  "hongkong": {"cur": "HKD", "tuition": 200000, "living": 10000, "tuitionNote": "PolyU's fee for non-local undergraduates; others vary", "livingNote": "Example, from university estimates"},
+  "india": {"cur": "INR", "tuition": 300000, "living": 20000, "tuitionNote": "Middle of INR 1–5 lakh (approx.)", "livingNote": "Example"},
+  "uae": {"cur": "AED", "tuition": 65000, "living": 4000, "tuitionNote": "Middle of AED 40,000–90,000 (approx.)", "livingNote": "Example"},
+  "saudi": {"cur": "SAR", "tuition": 0, "living": 2000, "tuitionNote": "Free with the Study in Saudi scholarship", "livingNote": "Example; the scholarship usually pays living costs", "funded": true},
+  "qatar": {"cur": "QAR", "tuition": 0, "living": 3000, "tuitionNote": "Free with a scholarship", "livingNote": "Example; the scholarship usually pays living costs", "funded": true},
+  "turkey": {"cur": "USD", "tuition": 2000, "living": 500, "tuitionNote": "Middle of $500–4,000 (approx.)", "livingNote": "Example; Istanbul costs more"},
+  "belgium": {"cur": "EUR", "tuition": 6500, "living": 1062, "tuitionNote": "Example from the €4,000–9,500 range", "livingNote": "Money to show: €1,062/month (2026–27)"},
+  "switzerland": {"cur": "CHF", "tuition": 2500, "living": 2000, "tuitionNote": "Middle of CHF 1,000–4,000 (approx.)", "livingNote": "Money to show, approx.; varies by canton"},
+  "lithuania": {"cur": "EUR", "tuition": 4500, "living": 700, "tuitionNote": "Middle of €3,000–6,000 (approx.)", "livingNote": "Money to show, approx."},
+  "latvia": {"cur": "EUR", "tuition": 4250, "living": 780, "tuitionNote": "Middle of €2,500–6,000 (approx.)", "livingNote": "Money to show: €780/month (2026)"},
+  "estonia": {"cur": "EUR", "tuition": 8000, "living": 600, "tuitionNote": "Middle of €4,000–12,000 (approx.)", "livingNote": "Approx.; Tallinn costs more"},
+  "cyprus": {"cur": "EUR", "tuition": 7000, "living": 800, "tuitionNote": "Middle of €4,000–10,000 (approx.)", "livingNote": "Example"},
+  "malta": {"cur": "EUR", "tuition": 14400, "living": 800, "tuitionNote": "Middle of €10,800–18,000 (approx.)", "livingNote": "About €9,000–10,000 for the first year ÷ 12"},
+  "romania": {"cur": "EUR", "tuition": 4500, "living": 750, "tuitionNote": "Middle of €2,000–7,000; medicine costs more", "livingNote": "About RON 4,000/month to show, in euros"},
+  "greece": {"cur": "EUR", "tuition": 5000, "living": 650, "tuitionNote": "Middle of €1,500–9,000 (approx.)", "livingNote": "Money to show, approx."},
+  "russia": {"cur": "USD", "tuition": 4750, "living": 400, "tuitionNote": "Middle of $1,500–8,000 (approx.)", "livingNote": "Example; Moscow costs more"},
+  "thailand": {"cur": "USD", "tuition": 6500, "living": 500, "tuitionNote": "Middle of $3,000–10,000 (approx.)", "livingNote": "Example; Bangkok costs more"},
+  "brunei": {"cur": "USD", "tuition": 0, "living": 400, "tuitionNote": "Free with the government scholarship", "livingNote": "Example; the scholarship pays living costs", "funded": true},
+  "indonesia": {"cur": "USD", "tuition": 0, "living": 350, "tuitionNote": "Free with the KNB scholarship", "livingNote": "Example; the scholarship pays living costs", "funded": true},
+  "kyrgyzstan": {"cur": "USD", "tuition": 4250, "living": 300, "tuitionNote": "Middle of $3,500–5,000 for MBBS, which takes 5–6 years: change the years", "livingNote": "Example"},
+  "egypt": {"cur": "USD", "tuition": 0, "living": 250, "tuitionNote": "Free with an Al-Azhar scholarship", "livingNote": "Example; ask what your scholarship pays", "funded": true}
 };
