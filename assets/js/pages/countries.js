@@ -53,8 +53,8 @@
     var r = D.reportLinks(c);
     var link = function (href, text) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener" style="font-weight:600">' + text + '</a>'; };
     return '<div class="notice report" id="report"><strong>' + t('c.report1', 'See something wrong or out of date?') + '</strong> ' +
-      (r.form ? link(r.form, t('c.report', 'Report a mistake')) + ' ' + t('c.reportForm', '(no account needed)') + ' · ' + link(r.github, t('c.reportGithub', 'Report on GitHub'))
-        : link(r.github, t('c.report', 'Report a mistake')) + ' ' + t('c.report2', 'on GitHub (free account needed). An official link helps us fix it faster.')) + '</div>';
+      '<a href="' + esc(r.form || r.email) + '" style="font-weight:600">' + t('c.report', 'Report a mistake') + '</a> ' +
+      t(r.form ? 'c.report3' : 'c.report2', r.form ? 'An official link helps us fix it faster.' : 'by email. An official link helps us fix it faster.') + ' ' + link(r.github, t('c.reportGithub', 'Or report on GitHub')) + '</div>';
   }
   function renderCompare() {
     var cm = s.cmp.map(function (id) { return D.countries().find(function (x) { return x.id === id; }); }).filter(Boolean);

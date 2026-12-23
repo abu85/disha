@@ -9,8 +9,10 @@
   var BASE = document.documentElement.getAttribute('data-base') || '';
   var LANG_KEY = 'disha.lang';
 
-  // Where "Report a mistake" goes. repo: your GitHub repository (readers need a free GitHub account).
-  // form: optional Google Form link for readers without one. {country} in the link becomes the country name.
+  // Contact address: used in the footer and for "Report a mistake". Change it here only.
+  var EMAIL = 'abu.siddique@slu.se';
+  // Reports can also go to GitHub issues (readers need a free account). repo: your GitHub repository.
+  // form: optional Google Form link, used instead of email. {country} in the link becomes the country name.
   var REPORT = { repo: 'abu85/disha', form: '' };
   var STALE_DAYS = 180; // a country checked longer ago than this shows a warning
 
@@ -81,6 +83,9 @@
     var days = Math.floor((Date.now() - Date.parse(c.checked)) / 864e5);
     return { date: fmtDate(c.checked), verified: /verified/i.test(c.conf), stale: !(days <= STALE_DAYS) };
   }
+  function mailto(subject, body) {
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n')) : '');
+  }
   /* Links for "Report a mistake", filled in with the country and what the site says now */
   function reportLinks(c) {
     var url = location.href.split(/[?#]/)[0] + '?c=' + c.id;
@@ -88,6 +93,7 @@
       '\n\nWhat is wrong?\n\n\nWhat is correct?\n\n\nOfficial link that shows it:\n';
     return {
       github: 'https://github.com/' + REPORT.repo + '/issues/new?title=' + encodeURIComponent('Mistake: ' + c.name) + '&body=' + encodeURIComponent(body),
+      email: mailto('Disha: mistake on ' + c.name, body),
       form: REPORT.form ? REPORT.form.split('{country}').join(encodeURIComponent(c.name)) : ''
     };
   }
@@ -162,7 +168,7 @@
       '<a href="' + BASE + 'index.html#money" data-i18n="footer.about">About and funding</a>' +
       '<a href="' + BASE + 'scams.html" data-i18n="footer.report">Report a scam</a>' +
       '<a href="' + BASE + 'countries.html" data-i18n="footer.sources">Sources</a>' +
-      '<a href="mailto:[YOUR EMAIL]" data-i18n="footer.contact">Contact</a></nav></div>';
+      '<a href="' + mailto('Disha') + '" data-i18n="footer.contact">Contact</a></nav></div>';
   }
   function stepBar(current) {
     return '<nav class="container steps" aria-label="Steps">' + STEPS.map(function (s, i) {
@@ -175,6 +181,8 @@
     if (h) { h.className = 'site-header'; h.innerHTML = header(); }
     if (f) { f.className = 'site-footer'; f.innerHTML = footer(); }
     if (s) { s.outerHTML = stepBar(Number(s.getAttribute('data-step'))); }
+    // <a data-mail="Subject"> anywhere in a page becomes a link to the contact address
+    $all('a[data-mail]').forEach(function (a) { a.href = mailto(a.getAttribute('data-mail')); });
     on(document, 'click', '.lang button', function (b) { setLang(b.getAttribute('data-lang')); });
     applyLang();
   }
