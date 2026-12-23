@@ -59,6 +59,7 @@ Write `(approx.)` after anything you have not checked on an official page, so th
 
 ## Other data files
 
+- `data/countries-bn.js`: Bangla for the text fields above, keyed by the exact English text.
 - `data/calculator.js`: starting numbers for the cost calculator per country (`cur`, `tuition`, `living`, notes, and `funded` when the numbers assume a full scholarship).
 - `data/fields.js`: study fields (`name`, `jobs`, `licence`, `note`).
 - `data/i18n-bn.js`: Bangla text, keyed by the `data-i18n` attribute in the HTML.
