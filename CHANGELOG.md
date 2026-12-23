@@ -3,6 +3,11 @@
 What changed on Disha, newest first. Add a line here each time you update the site.
 
 ## 2026-12-23
+- Contact email added; mistakes can be reported by email.
+- Sweden guide: all blanks filled, and permit times and work rules corrected from Migrationsverket.
+- Empty story and agency cards replaced with honest text.
+- Bangla wording corrections.
+- One publishing route instead of two, and a data check on every pull request.
 - The Countries page is now fully in Bangla when Bangla is on: all facts for all 47 countries, search and compare.
 - The Step 1 cost calculator now covers all countries, with newer exchange rates.
 - Each country shows when it was last checked, and warns after 6 months.

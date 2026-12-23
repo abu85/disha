@@ -1,0 +1,18 @@
+# Checks the country data on every pull request and every change to main.
+# A red cross on a pull request means: do not merge yet, open the check to see what to fix.
+name: Check data
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_data.py

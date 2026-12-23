@@ -78,7 +78,10 @@ Copy `countries/sweden.html` to `countries/<id>.html`, replace the text, then li
 In `data/countries.js` → `"rates"`. Use Bangladesh Bank's daily rate sheet (bb.org.bd → Exchange rate) and update `"note"` with the date. It does not list every currency: the ones in `"market"` come from a currency website, and `"marketNote"` holds their date.
 
 ### Handle mistake reports
-Each country has a **Report a mistake** link that opens a filled-in issue in your GitHub repository (Issues tab). Readers need a GitHub account for that. To also accept reports without one, make a Google Form and paste its link into `REPORT.form` at the top of `assets/js/core.js`.
+Each country has a **Report a mistake** link that opens a filled-in email to the contact address, plus a link to report on GitHub (Issues tab). The address is `EMAIL` at the top of `assets/js/core.js`; the footer and the story links use it too. To use a Google Form instead of email, paste its link into `REPORT.form` in the same place.
+
+### If the site does not update after a merge
+GitHub publishes it by itself within a minute or two. If it does not, open the **Actions** tab → **Deploy site** → **Run workflow**. Every pull request also runs **Check data**: do not merge when it shows a red cross.
 
 ### Change the advice the tools give
 The rules are plain code at the top of each page script, with comments:
@@ -144,11 +147,11 @@ Edit files → check locally → `git add . && git commit -m "Update Canada rule
 
 ## 6. Before you launch
 
-- [ ] Fill every `[bracket]` placeholder (search the folder for `[`), including `[YOUR EMAIL]` in `assets/js/core.js`
+- [x] Fill every `[bracket]` placeholder
 - [ ] Review Sweden and Germany (you), and verify every value marked `approx.` or `verify`
 - [ ] Check the PR and passport years (`prY`, `citY`): they are rough estimates
 - [ ] Native-speaker review of `data/i18n-bn.js`
-- [ ] Replace the placeholder student stories and agency cards with real, consented ones (or hide them)
+- [ ] Add real, consented student stories (the home page now invites students to send one)
 - [ ] Ask 5–10 students to use every step on their phones and note where they get stuck
 - [ ] Run `python scripts/check_data.py` with no errors
 
