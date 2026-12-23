@@ -1,6 +1,6 @@
 # Disha (দিশা) · Honest study-abroad guidance for Bangladeshi students
 
-A website that walks a student through seven steps: **Should I go → Where and what → Cost and visa → Apply → Avoid scams → Prepare and arrive → Career after (PR and passport)**, with guides for 32 countries.
+A website that walks a student through seven steps: **Should I go → Where and what → Cost and visa → Apply → Avoid scams → Prepare and arrive → Career after (PR and passport)**, with guides for 47 countries (the site counts them automatically).
 
 It is plain HTML, CSS and JavaScript: no build step, no database, nothing to install. It runs straight from your PC and can be published free on GitHub Pages.
 
@@ -36,7 +36,7 @@ disha-site/
 ├── scams.html              Step 5: red-flag checker, verify a university, "I was cheated"
 ├── arrive.html             Step 6: checklists, page for parents
 ├── career.html             Step 7: PR and passport calculator, ranking
-├── countries.html          All 32 countries (countries.html?c=japan opens Japan) + compare
+├── countries.html          All countries (countries.html?c=japan opens Japan) + compare
 ├── countries/sweden.html   Full hand-written guide (template for other countries)
 ├── data/
 │   ├── countries.js        ALL country facts — the file you will edit most
@@ -67,6 +67,8 @@ Every field is explained in **`docs/data-guide.md`**.
 
 ### Add a country
 Copy one country block in `data/countries.js` (from `{` to `},`), paste it, give it a new `"id"`, and fill every field. It appears automatically on the Countries page, in the matcher, the visa check, the arrival checklists and the PR ranking. To include it in the Step 1 cost calculator, also add it to `data/calculator.js` and make sure its currency has a rate in `"rates"`.
+
+You don't need to change any country counts: page text such as "{n} countries" fills in the number from the data file by itself. To use the count in new text, write `{n}` in an element that has a `data-i18n` key.
 
 ### Write a full guide for another country
 Copy `countries/sweden.html` to `countries/<id>.html`, replace the text, then link it: in `assets/js/pages/countries.js` and `home.js`, look for `c.id === 'sweden'` and add your country the same way.
@@ -145,7 +147,7 @@ Edit files → check locally → `git add . && git commit -m "Update Canada rule
 
 ## 7. Keeping it accurate
 
-Rules change often (15 of the 32 countries changed something in 2025–26). A light routine:
+Rules change often (15 of the first 32 countries changed something in 2025–26). A light routine:
 - **Monthly:** check the official sites of the 10 most popular countries; update facts, `conf` and `changes`.
 - **When news breaks** (a visa rule, a scam wave): update the country and the home page scam alert.
 - **Every 6 months:** re-verify everything and update `"checked"`. The checker warns when it is older than 180 days.
